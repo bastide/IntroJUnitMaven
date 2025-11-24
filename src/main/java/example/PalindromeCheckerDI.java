@@ -7,6 +7,11 @@ public class PalindromeCheckerDI {
 	private final Inversor inversor;
 
 	// La dépendance est "injectée" par le constructeur
+
+    /**
+     * Constructeur, qui "injecte" la dépendance
+     * @param inversor l'inverseur à utiliser
+     */
 	public PalindromeCheckerDI(Inversor inversor) {
 		this.inversor = inversor;
 	}

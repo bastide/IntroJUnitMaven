@@ -1,5 +1,8 @@
 package example;
 
+/**
+ * Un exemple pour le cours JUnit
+ */
 public class PalindromeChecker {
 	// La dépendance est créée dans la classe
 	// Cette classe ne peut plus être testée de manière unitaire

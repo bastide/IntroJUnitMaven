@@ -1,8 +1,12 @@
 package example;
 
+/**
+ * Un exemple pour le cours JUnit
+ */
 public class Inversor {
 	/**
-	 * @param s la chaine à inverser (non nulle)
+     * Inverse une chaîne de caractères
+	 * @param s la chaîne à inverser (non nulle)
 	 * @return l'inverse de s
 	 */
 	public String inverse(String s) {

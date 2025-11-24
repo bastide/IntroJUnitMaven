@@ -8,35 +8,30 @@
     
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>8</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <junit.jupiter.version>5.11.4</junit.jupiter.version>
+        <surefire.version>2.22.2</surefire.version>
     </properties>    
         
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
-                <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                </configuration>
+                <version>3.13.0</version>
             </plugin>
-
-           
             <plugin>
+                <!-- Exécute les tests unitaires, génère les résultats en format .txt et .xml -->
+                <!-- https://maven.apache.org/surefire/maven-surefire-plugin/ -->
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>2.22.2</version>
+                <version>${surefire.version}</version>
             </plugin>
-            
             <plugin>
-                <artifactId>maven-failsafe-plugin</artifactId>
-                <version>2.22.2</version>
-            </plugin>
-                       
-            <plugin>
+                <!-- Calcule la couverture de test -->
+                <!-- https://maven.apache.org/surefire/maven-failsafe-plugin/ -->
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.7</version>
+                <version>0.8.11</version>
                 <executions>
                     <execution>
                         <id>prepare-agent</id>
@@ -58,12 +53,17 @@
                 </executions>
             </plugin>
             <plugin>
+                <!-- Génère la documentation javadoc -->
+                <!-- https://maven.apache.org/plugins/maven-javadoc-plugin/index.html -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.1.1</version>
+                <version>3.2.0</version>
+                <!-- Exemple de configuration -->
                 <configuration>
+                    <!-- On inclut uniquement les méthodes publiques dans la documentation générée -->
+                    <show>public</show>
                 </configuration>
-            </plugin>            
+            </plugin>
         </plugins>
     </build>    
 
@@ -71,14 +71,13 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
-            <version>5.8.2</version>
+            <version>${junit.jupiter.version}</version>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
-            <version>5.8.2</version>
+            <version>${junit.jupiter.version}</version>
             <scope>test</scope>
         </dependency>
 
