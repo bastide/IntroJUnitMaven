@@ -10,9 +10,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <junit.jupiter.version>5.11.4</junit.jupiter.version>
-        <surefire.version>2.22.2</surefire.version>
-    </properties>    
-        
+        <!-- Mise à jour de la version pour être cohérente avec failsafe -->
+        <surefire.version>3.2.5</surefire.version>
+    </properties>
+
     <build>
         <plugins>
             <plugin>
@@ -23,8 +24,32 @@
             <plugin>
                 <!-- Exécute les tests unitaires, génère les résultats en format .txt et .xml -->
                 <!-- https://maven.apache.org/surefire/maven-surefire-plugin/ -->
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.version}</version>
+            </plugin>
+            <plugin>
+                <!-- Exécute les tests d'intégration -->
+                <!-- https://maven.apache.org/surefire/maven-failsafe-plugin/ -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <!-- Utilisation de la propriété pour une version cohérente -->
+                <version>${surefire.version}</version>
+                <executions>
+                    <!-- Exécution des tests d'intégration pendant les phases 'intégration-test' et 'verify' -->
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!-- On inclut uniquement les tests d'intégration nommés *ITCase.java -->
+                    <includes>
+                        <include>**/**ITCase.java</include>
+                    </includes>
+                </configuration>
             </plugin>
             <plugin>
                 <!-- Calcule la couverture de test -->
@@ -68,19 +93,14 @@
     </build>    
 
     <dependencies>
+        <!-- La dépendance JUnit Jupiter pour les tests unitaires -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>${junit.jupiter.version}</version>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>${junit.jupiter.version}</version>
-            <scope>test</scope>
-        </dependency>
-
+        <!-- La dépendance mockito pour générer les 'bouchons' dans les tests unitaires -->
         <!-- https://mvnrepository.com/artifact/org.mockito/mockito-core -->
         <dependency>
             <groupId>org.mockito</groupId>
